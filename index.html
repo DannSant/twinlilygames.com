@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twin Lily Games — Experimental visual novels</title>
+  <meta name="description" content="Twin Lily Games is an independent studio making experimental visual novels, usually with a yuri romance at the heart. Our first game: A Moth's Touch.">
+  <meta name="theme-color" content="#FFF6EF">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Twin Lily Games">
+  <meta property="og:title" content="Twin Lily Games — Experimental visual novels">
+  <meta property="og:description" content="Independent studio making experimental visual novels with a yuri heart. First game: A Moth's Touch.">
+  <meta property="og:url" content="https://twinlilygames.com/">
+  <meta property="og:image" content="https://twinlilygames.com/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@twinlilygames">
+
+  <style>
+    @font-face {
+      font-family: "Fraunces";
+      src: url("assets/fonts/Fraunces.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --flag-red: #D52D00;
+      --flag-orange: #FF9A56;
+      --flag-pink: #D362A4;
+      --flag-magenta: #A30262;
+      --plum: #4A0D33;
+      --aubergine: #26091C;
+      --cream: #FFF6EF;
+      --line: #ead6cc;
+      --soft: #6b3a58; /* plum, lighter: 8.6:1 on cream */
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 15% 0%, rgba(255,154,86,.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 0%, rgba(211,98,164,.14) 0%, transparent 45%);
+      background-repeat: no-repeat;
+      color: var(--plum);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    a { color: var(--plum); }
+    .serif { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 0; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    header.hero {
+      min-height: 86vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 48px 0 32px;
+    }
+    .hero img { width: min(340px, 74vw); height: auto; }
+    .tagline {
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 0;
+      font-weight: 600; letter-spacing: .1em;
+      font-size: clamp(16px, 2.6vw, 21px);
+      margin: 28px 0 0;
+    }
+    .rule { width: 64px; height: 1px; background: var(--plum); opacity: .3; margin: 28px auto; border: 0; }
+    .scroll { color: var(--soft); text-decoration: none; font-size: 15px; letter-spacing: .06em; }
+    .scroll:hover { text-decoration: underline; }
+
+    section { padding: 56px 0; }
+    h2 {
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 0;
+      font-weight: 650; font-size: clamp(28px, 4.6vw, 40px); line-height: 1.15; margin: 0 0 8px;
+    }
+    .subtitle {
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-style: italic; font-weight: 400; font-size: 20px; color: var(--soft); margin: 0 0 4px;
+    }
+    .kicker {
+      font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--soft); margin: 0 0 6px;
+    }
+
+    .game {
+      border: 1px solid var(--line); border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 10px 40px -18px rgba(74,13,51,.25);
+      padding: 34px;
+      position: relative; overflow: hidden;
+    }
+    /* the two lily colours as a soft top edge on the card, never as stripes round the logo */
+    .game::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+      background: linear-gradient(90deg, var(--flag-red), var(--flag-orange) 35%, #fff 50%, var(--flag-pink) 65%, var(--flag-magenta));
+    }
+    .game p.pitch { font-size: 18px; margin: 14px 0 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .tags li { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; color: var(--soft); background: var(--cream); }
+    .note { font-size: 14px; color: var(--soft); margin: 0 0 24px; }
+    .btn {
+      display: inline-block; font-weight: 600; text-decoration: none; font-size: 16px;
+      background: var(--plum); color: var(--cream); padding: 12px 24px; border-radius: 999px;
+      border: 1px solid var(--plum);
+    }
+    .btn:hover { background: var(--aubergine); }
+    .btn.disabled { background: transparent; color: var(--soft); border-color: var(--line); cursor: default; }
+
+    .about p, .denise p { max-width: 640px; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 0; list-style: none; }
+    .links a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    .links a:hover { border-color: var(--plum); }
+
+    footer {
+      padding: 40px 0 56px; text-align: center; color: var(--soft); font-size: 14px;
+    }
+    footer img { width: 64px; height: 64px; display: block; margin: 0 auto 12px; }
+
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      .game { padding: 26px 20px; }
+      .game p.pitch { font-size: 16px; }
+      section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <img src="assets/twinlily_stacked_colour.svg" alt="Twin Lily Games">
+      <p class="tagline">Experimental visual novels</p>
+      <hr class="rule">
+      <a class="scroll" href="#games">Our first game ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="games">
+      <div class="wrap">
+        <div class="game">
+          <p class="kicker">Our first game</p>
+          <h2>A Moth's Touch</h2>
+          <p class="subtitle">A Yuri Romance</p>
+          <p class="pitch">Pau can barely talk to anyone, until a moth on her rooftop gives her a necklace that lets her be herself. Suddenly the barista, her team lead, the boutique manager and her best friend are all looking her way. A yuri visual novel about one month, four women and finding your voice.</p>
+          <ul class="tags">
+            <li>Yuri visual novel</li>
+            <li>Romance</li>
+            <li>8 endings</li>
+            <li>English · Español</li>
+            <li>PC</li>
+          </ul>
+          <p class="note">A romance for adults: every character is 21 or older. No nudity, no explicit content.</p>
+          <!-- TODO: add a Steam wishlist button once the Steam page exists. -->
+          <a class="btn" href="https://twin-lily-games.itch.io/a-moths-touch">Get it on itch.io</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="wrap">
+        <p class="kicker">The studio</p>
+        <h2>Two lilies</h2>
+        <p>Twin Lily Games makes experimental visual novels, usually with a romance between women at the heart. Small stories, told with care, that try something new in how they are told.</p>
+        <p>"Yuri" means lily, so our logo is two of them, stems crossed, each one lit by the other.</p>
+      </div>
+    </section>
+
+    <section class="denise">
+      <div class="wrap">
+        <p class="kicker">The Lilyverse</p>
+        <h2>Look for Denise</h2>
+        <p>Denise Wagner appears in every Twin Lily game. She is the face of the Lilyverse, the world our stories share, and she has opinions about all of it. Follow her on X at <a href="https://x.com/thedeniseverse">@thedeniseverse</a>.</p>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap">
+        <p class="kicker">Find us</p>
+        <ul class="links">
+          <li><a href="mailto:hello@twinlilygames.com">hello@twinlilygames.com</a></li>
+          <li><a href="mailto:press@twinlilygames.com">Press: press@twinlilygames.com</a></li>
+          <li><a href="https://x.com/twinlilygames" rel="me">X: @twinlilygames</a></li>
+          <li><a href="https://twin-lily-games.itch.io/" rel="me">itch.io</a></li>
+          <!-- TODO: uncomment once confirmed
+          <li><a href="https://www.youtube.com/@twinlilygames" rel="me">YouTube</a></li>
+          -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/twinlily_mark_colour.svg" alt="">
+    Twin Lily Games · Independent games
+  </footer>
+
+</body>
+</html>
